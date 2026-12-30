@@ -1,0 +1,1493 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sushant Workout Plans · 6-Day Gym Calendar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .status-opt input,
+    .abs-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .status-box {
+      width: 1.05rem;
+      height: 1.05rem;
+      border-radius: 0.3rem;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .status-opt[data-status="attended"] input:checked + .status-pill {
+      background-color: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+    .status-opt[data-status="attended"] input:checked + .status-pill .status-box {
+      background-color: #10b981;
+      border-color: #10b981;
+    }
+    .status-opt[data-status="not_attended"] input:checked + .status-pill {
+      background-color: #fff1f2;
+      border-color: #f43f5e;
+      color: #9f1239;
+    }
+    .status-opt[data-status="not_attended"] input:checked + .status-pill .status-box {
+      background-color: #f43f5e;
+      border-color: #f43f5e;
+    }
+    .status-opt[data-status="holiday"] input:checked + .status-pill {
+      background-color: #f1f5f9;
+      border-color: #64748b;
+      color: #334155;
+    }
+    .status-opt[data-status="holiday"] input:checked + .status-pill .status-box {
+      background-color: #64748b;
+      border-color: #64748b;
+    }
+    .status-opt input:checked + .status-pill .status-box::before,
+    .abs-opt input:checked + .abs-pill .status-box::before {
+      content: "";
+      width: 0.3rem;
+      height: 0.52rem;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+    .abs-opt input:checked + .abs-pill {
+      background-color: #f5f3ff;
+      border-color: #8b5cf6;
+      color: #5b21b6;
+    }
+    .abs-opt input:checked + .abs-pill .status-box {
+      background-color: #8b5cf6;
+      border-color: #8b5cf6;
+    }
+    .status-opt input:focus-visible + .status-pill,
+    .abs-opt input:focus-visible + .abs-pill {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+    .day-pill-active {
+      box-shadow: 0 0 0 2px #4f46e5;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Highlighted Hero Banner -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-blue-600 px-5 py-4 sm:px-7 sm:py-5 mb-6 shadow-md shadow-indigo-200/70">
+      <div class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-12 left-1/3 w-36 h-36 rounded-full bg-cyan-300/15 blur-2xl"></div>
+      <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-semibold uppercase tracking-widest text-indigo-50 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+            Personal Fitness Tracker
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-xs">
+            Sushant Workout Plans
+          </h1>
+        </div>
+        <div class="inline-flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-xl bg-white/15 border border-white/20 text-xs font-semibold text-white backdrop-blur-xs">
+          <svg class="w-4 h-4 text-amber-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span>Consistency · Strength · Progress</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
+            </svg>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">6-Day Gym Calendar</h2>
+        </div>
+      </div>
+
+      <!-- Controls: Monday Date Picker & Period Switcher -->
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <label for="monday-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Monday Start Date</label>
+          <div class="flex items-center gap-1.5">
+            <button id="prev-week-btn" type="button" title="Previous Week" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <input id="monday-input" type="date" class="px-2.5 py-1.5 text-sm font-medium rounded-lg border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="next-week-btn" type="button" title="Next Week" class="p-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="today-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition cursor-pointer">
+            This Week
+          </button>
+          <button id="this-month-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer">
+            This Month
+          </button>
+          <button id="this-year-btn" type="button" class="px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer">
+            This Year
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notice if user picked a non-Monday date -->
+    <div id="snap-notice" class="hidden mb-4 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-100 text-xs font-medium text-indigo-700 flex items-center gap-2">
+      <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="snap-notice-text"></span>
+    </div>
+
+    <!-- Notice when last week's schedule is carried forward -->
+    <div id="carry-notice" class="hidden mb-4 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800 flex items-center gap-2">
+      <svg class="w-4 h-4 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="carry-notice-text"></span>
+    </div>
+
+    <!-- Summary Metrics Bar -->
+    <section class="space-y-3 mb-6">
+      <div class="flex items-center justify-between px-1">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Attendance Summary · <span id="stat-scope-caption" class="text-indigo-600">This Week</span>
+        </p>
+      </div>
+
+      <!-- Attendance Counts Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Attended</p>
+            <p class="text-2xl font-bold text-slate-900 mt-0.5"><span id="stat-attended">0</span><span id="stat-attended-target" class="text-sm font-medium text-slate-400"> / 6</span></p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-rose-600">Not Attended</p>
+            <p class="text-2xl font-bold text-slate-900 mt-0.5"><span id="stat-missed">0</span><span class="text-sm font-medium text-slate-400"> days</span></p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Holiday</p>
+            <p class="text-2xl font-bold text-slate-900 mt-0.5"><span id="stat-holiday">0</span><span class="text-sm font-medium text-slate-400"> days</span></p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Progress & Average Weight Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Weekly Target Progress -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Weekly Target Progress</p>
+              <span id="stat-percent" class="text-sm font-bold text-indigo-600">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="stat-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <p id="week-range-label" class="text-[11px] text-slate-500 mt-2.5 font-medium truncate"></p>
+        </div>
+
+        <!-- Monthly Target Progress -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly Target Progress</p>
+              <span id="stat-month-percent" class="text-sm font-bold text-blue-600">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="stat-month-bar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <p id="month-range-label" class="text-[11px] text-slate-500 mt-2.5 font-medium truncate"></p>
+        </div>
+
+        <!-- Yearly Target Progress -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Yearly Target Progress</p>
+              <span id="stat-year-percent" class="text-sm font-bold text-violet-600">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="stat-year-bar" class="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <p id="year-range-label" class="text-[11px] text-slate-500 mt-2.5 font-medium truncate"></p>
+        </div>
+
+        <!-- Dedicated Average Weight Column (Weekly, Monthly, Yearly) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avg Body Weight</p>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">kg</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-slate-500">Weekly</span>
+                <span id="stat-week-avg-weight" class="font-bold text-slate-800 text-right">— (0 days)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+                <span class="font-medium text-slate-500">Monthly</span>
+                <span id="stat-month-avg-weight" class="font-bold text-slate-800 text-right">— (0 days)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+                <span class="font-medium text-slate-500">Yearly</span>
+                <span id="stat-year-avg-weight" class="font-bold text-slate-800 text-right">— (0 days)</span>
+              </div>
+            </div>
+          </div>
+          <button id="toggle-weight-compare-btn" type="button"
+            class="mt-3 w-full px-3 py-1.5 text-xs font-semibold rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-100 transition cursor-pointer flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+            <span>Compare Weeks</span>
+            <span id="saved-weeks-badge" class="px-1.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] leading-none">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Week-to-Week Weight Comparison Panel (Collapsible) -->
+      <div id="weight-compare-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Week-to-Week Weight Comparison</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Weekly average weights are saved automatically per week. Compare any two weeks below.</p>
+          </div>
+          <button id="close-weight-compare-btn" type="button"
+            class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+            Hide
+          </button>
+        </div>
+
+        <!-- Side-by-Side Two-Week Comparator -->
+        <div id="weight-compare-controls" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="compare-week-a" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Earlier / Base Week</label>
+              <select id="compare-week-a" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"></select>
+            </div>
+            <div>
+              <label for="compare-week-b" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Compare With Week</label>
+              <select id="compare-week-b" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"></select>
+            </div>
+          </div>
+          <div id="weight-compare-result" class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"></div>
+        </div>
+
+        <div id="weight-compare-hint" class="hidden rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs font-medium text-slate-600">
+          Log your body weight in at least 2 different weeks to compare them side-by-side.
+        </div>
+
+        <!-- Saved Weekly Weight History List -->
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Saved Weekly Weights (Newest First)</p>
+          <div id="weekly-weight-history" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Day Calendar Strip -->
+    <section class="mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Weekly Calendar View (Mon – Sun)</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="carry-forward-checkbox" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100/80 text-xs font-semibold text-indigo-800 cursor-pointer select-none transition">
+            <input id="carry-forward-checkbox" type="checkbox" class="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer" />
+            <span>Carry forward last week's schedule</span>
+          </label>
+          <button id="view-all-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-900 text-white transition cursor-pointer">Showing All 7 Days</button>
+          <button id="reset-week-btn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 transition cursor-pointer">Reset Week</button>
+        </div>
+      </div>
+      <div id="calendar-strip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+    </section>
+
+    <!-- Legend -->
+    <div class="flex flex-wrap items-center gap-2.5 text-xs font-medium text-slate-600 mb-4">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+        <span class="w-2 h-2 rounded-full bg-blue-500"></span> Chest + Triceps (2×/wk)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Back + Biceps (2×/wk)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Legs + Shoulders (2×/wk)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-100">
+        <span class="w-2 h-2 rounded-full bg-purple-500"></span> + Abs Add-on
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+        <span class="w-2 h-2 rounded-full bg-slate-400"></span> Holiday / Rest Day
+      </span>
+    </div>
+
+    <!-- Day-by-Day Attendance & Session Selector Cards -->
+    <main id="workout-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></main>
+
+    <!-- Footer Note -->
+    <footer class="mt-8 text-center text-xs text-slate-400">
+      Changes save automatically per week in your browser. Average weights count only days where a weight is entered.
+    </footer>
+  </div>
+
+  <!-- In-page Confirmation Modal for Reset -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900">Reset this week?</h3>
+      <p class="text-sm text-slate-500 mt-1">This will clear attendance marks, abs checkmarks, logged weights, and reset each day's session dropdown back to the default schedule for this week.</p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="cancel-reset-btn" type="button" class="px-3.5 py-2 text-sm font-semibold rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+        <button id="confirm-reset-btn" type="button" class="px-3.5 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const STORAGE_PREFIX = 'gym_calendar_v2_';
+
+    // Dropdown workout options (6 split sessions + Holiday)
+    const SESSION_OPTIONS = [
+      {
+        key: 'chest_triceps_a',
+        label: 'Chest + Triceps · Session A',
+        short: 'Chest + Tri (A)',
+        badge: 'bg-blue-100 text-blue-700',
+        dot: 'bg-blue-500',
+        accent: 'text-blue-700'
+      },
+      {
+        key: 'back_biceps_a',
+        label: 'Back + Biceps · Session A',
+        short: 'Back + Bi (A)',
+        badge: 'bg-emerald-100 text-emerald-700',
+        dot: 'bg-emerald-500',
+        accent: 'text-emerald-700'
+      },
+      {
+        key: 'legs_shoulders_a',
+        label: 'Legs + Shoulders · Session A',
+        short: 'Legs + Shld (A)',
+        badge: 'bg-amber-100 text-amber-800',
+        dot: 'bg-amber-500',
+        accent: 'text-amber-700'
+      },
+      {
+        key: 'chest_triceps_b',
+        label: 'Triceps + Chest · Session B',
+        short: 'Tri + Chest (B)',
+        badge: 'bg-blue-100 text-blue-700',
+        dot: 'bg-blue-500',
+        accent: 'text-blue-700'
+      },
+      {
+        key: 'back_biceps_b',
+        label: 'Biceps + Back · Session B',
+        short: 'Bi + Back (B)',
+        badge: 'bg-emerald-100 text-emerald-700',
+        dot: 'bg-emerald-500',
+        accent: 'text-emerald-700'
+      },
+      {
+        key: 'legs_shoulders_b',
+        label: 'Shoulders + Legs · Session B',
+        short: 'Shld + Legs (B)',
+        badge: 'bg-amber-100 text-amber-800',
+        dot: 'bg-amber-500',
+        accent: 'text-amber-700'
+      },
+      {
+        key: 'holiday',
+        label: 'Holiday / Rest Day',
+        short: 'Holiday',
+        badge: 'bg-slate-200 text-slate-600',
+        dot: 'bg-slate-400',
+        accent: 'text-slate-500'
+      }
+    ];
+
+    const DEFAULT_SPLIT_KEYS = [
+      'chest_triceps_a',
+      'back_biceps_a',
+      'legs_shoulders_a',
+      'chest_triceps_b',
+      'back_biceps_b',
+      'legs_shoulders_b'
+    ];
+
+    function getSessionMeta(key) {
+      return SESSION_OPTIONS.find(o => o.key === key) || SESSION_OPTIONS[6];
+    }
+
+    // Safe localStorage helpers
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // Date helpers (local noon to prevent timezone/DST shifts)
+    function parseISODate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+
+    function toISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMondayOf(date) {
+      const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function addDays(date, n) {
+      const d = new Date(date.getTime());
+      d.setDate(d.getDate() + n);
+      return d;
+    }
+
+    function formatShortDate(date) {
+      return `${date.getDate()} ${MONTH_SHORT[date.getMonth()]}`;
+    }
+
+    function formatFullDate(date) {
+      return `${date.getDate()} ${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+    }
+
+    // Strictly parses a positive finite numeric weight; returns null for blank/invalid values
+    function parseValidWeight(raw) {
+      if (raw === '' || raw === null || raw === undefined) return null;
+      const num = typeof raw === 'number' ? raw : parseFloat(String(raw).trim());
+      if (!Number.isFinite(num) || num <= 0) return null;
+      return num;
+    }
+
+    function formatAvgWeight(sum, count) {
+      const dayWord = count === 1 ? 'day' : 'days';
+      if (count === 0) return `— (0 days)`;
+      return `${(sum / count).toFixed(1)} kg (${count} ${dayWord})`;
+    }
+
+    // Application State
+    const TODAY_ISO = toISODate(new Date());
+    const DEFAULT_MONDAY_ISO = toISODate(getMondayOf(new Date()));
+
+    let state = {
+      mondayISO: DEFAULT_MONDAY_ISO,
+      restDayIndex: 3, // Internal default layout rest day (Thursday)
+      selectedDayIndex: null,
+      statsScope: 'week', // 'week' | 'month' | 'year'
+      carryForward: false,
+      compareOpen: false,
+      compareWeekA: '',
+      compareWeekB: '',
+      status: {},   // { 'YYYY-MM-DD': 'attended' | 'not_attended' | 'holiday' | '' }
+      sessions: {}, // { 'YYYY-MM-DD': sessionKey }
+      weights: {},  // { 'YYYY-MM-DD': number (kg) }
+      abs: {}       // { 'YYYY-MM-DD': true }
+    };
+
+    function getStorageKey(mondayISO = state.mondayISO) {
+      return `${STORAGE_PREFIX}${mondayISO}`;
+    }
+
+    function loadWeekData() {
+      const savedPrefs = loadJSON('gym_calendar_prefs_v2', { restDayIndex: 3 });
+      if (typeof savedPrefs.restDayIndex === 'number' && savedPrefs.restDayIndex >= 0 && savedPrefs.restDayIndex <= 5) {
+        state.restDayIndex = savedPrefs.restDayIndex;
+      }
+      const savedWeek = loadJSON(getStorageKey(), null);
+      if (savedWeek) {
+        state.status = savedWeek.status || {};
+        state.sessions = savedWeek.sessions || {};
+        state.weights = savedWeek.weights || {};
+        state.abs = savedWeek.abs || {};
+        state.carryForward = Boolean(savedWeek.carryForward);
+      } else {
+        state.status = {};
+        state.sessions = {};
+        state.weights = {};
+        state.abs = {};
+        state.carryForward = false;
+      }
+    }
+
+    function saveWeekData() {
+      // Compute and persist this week's saved average weight alongside daily entries
+      const monday = parseISODate(state.mondayISO);
+      let wSum = 0;
+      let wCount = 0;
+      for (let i = 0; i < 7; i++) {
+        const iso = toISODate(addDays(monday, i));
+        const val = parseValidWeight(state.weights[iso]);
+        if (val !== null) {
+          wSum += val;
+          wCount++;
+        }
+      }
+      saveJSON(getStorageKey(), {
+        status: state.status,
+        sessions: state.sessions,
+        weights: state.weights,
+        abs: state.abs,
+        carryForward: state.carryForward,
+        weeklyAvgWeight: wCount > 0 ? Number((wSum / wCount).toFixed(2)) : null,
+        weightLoggedDays: wCount
+      });
+    }
+
+    function getDefaultSessionKey(dayIndex) {
+      if (dayIndex === state.restDayIndex) return 'holiday';
+      let cursor = 0;
+      for (let i = 0; i < 7; i++) {
+        if (i === state.restDayIndex) continue;
+        if (i === dayIndex) return DEFAULT_SPLIT_KEYS[cursor];
+        cursor++;
+      }
+      return DEFAULT_SPLIT_KEYS[0];
+    }
+
+    // Build 7-day schedule for current week
+    function buildWeekSchedule() {
+      const monday = parseISODate(state.mondayISO);
+      const schedule = [];
+      for (let i = 0; i < 7; i++) {
+        const dateObj = addDays(monday, i);
+        const iso = toISODate(dateObj);
+        const defaultSession = getDefaultSessionKey(i);
+        const sessionKey = state.sessions[iso] || defaultSession;
+        let attendance = state.status[iso];
+        if (attendance === undefined) {
+          attendance = (sessionKey === 'holiday') ? 'holiday' : '';
+        }
+        const validWeight = parseValidWeight(state.weights[iso]);
+        schedule.push({
+          index: i,
+          dayName: DAY_NAMES[i],
+          dayShort: DAY_SHORT[i],
+          dateObj,
+          iso,
+          isToday: iso === TODAY_ISO,
+          sessionKey,
+          meta: getSessionMeta(sessionKey),
+          attendance,
+          weight: validWeight !== null ? validWeight : '',
+          absDone: Boolean(state.abs[iso])
+        });
+      }
+      return schedule;
+    }
+
+    // Carry forward last week's day-wise sessions (Mon-Sun) into current week
+    function applyCarryForwardFromLastWeek() {
+      const currentMonday = parseISODate(state.mondayISO);
+      const prevMonday = addDays(currentMonday, -7);
+      const prevMondayISO = toISODate(prevMonday);
+      const prevWeekData = loadJSON(getStorageKey(prevMondayISO), null);
+      const prevSessions = (prevWeekData && prevWeekData.sessions) ? prevWeekData.sessions : {};
+
+      const newSessions = {};
+      const newStatus = {};
+
+      for (let i = 0; i < 7; i++) {
+        const prevISO = toISODate(addDays(prevMonday, i));
+        const currISO = toISODate(addDays(currentMonday, i));
+        const copiedSession = prevSessions[prevISO] || getDefaultSessionKey(i);
+        newSessions[currISO] = copiedSession;
+        // Keep attendance fresh for workout days, auto-mark Holiday if carried forward as Holiday
+        newStatus[currISO] = (copiedSession === 'holiday') ? 'holiday' : '';
+      }
+
+      state.sessions = newSessions;
+      state.status = newStatus;
+      state.carryForward = true;
+      saveWeekData();
+
+      const prevSunday = addDays(prevMonday, 6);
+      const notice = document.getElementById('carry-notice');
+      const noticeText = document.getElementById('carry-notice-text');
+      noticeText.textContent = `Carried forward day-wise schedule from ${formatShortDate(prevMonday)} – ${formatFullDate(prevSunday)}.`;
+      notice.classList.remove('hidden');
+    }
+
+    // Collect all saved day records across all weeks in localStorage + current state
+    function collectAllDayRecords() {
+      const statusMap = new Map();
+      const weightMap = new Map();
+
+      try {
+        for (let idx = 0; idx < localStorage.length; idx++) {
+          const key = localStorage.key(idx);
+          if (!key || !key.startsWith(STORAGE_PREFIX)) continue;
+          const mondayISO = key.slice(STORAGE_PREFIX.length);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(mondayISO)) continue;
+          const data = loadJSON(key, null);
+          if (!data) continue;
+
+          const weekMonday = parseISODate(mondayISO);
+          const weekStatus = data.status || {};
+          const weekSessions = data.sessions || {};
+          const weekWeights = data.weights || {};
+
+          for (let i = 0; i < 7; i++) {
+            const iso = toISODate(addDays(weekMonday, i));
+            const sessionKey = weekSessions[iso] || getDefaultSessionKey(i);
+            let att = weekStatus[iso];
+            if (att === undefined) {
+              att = (sessionKey === 'holiday') ? 'holiday' : '';
+            }
+            statusMap.set(iso, att);
+
+            const validW = parseValidWeight(weekWeights[iso]);
+            if (validW !== null) {
+              weightMap.set(iso, validW);
+            } else {
+              weightMap.delete(iso);
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore storage iteration issues
+      }
+
+      // Overlay current in-memory week state so live edits are always authoritative
+      const currMonday = parseISODate(state.mondayISO);
+      for (let i = 0; i < 7; i++) {
+        const iso = toISODate(addDays(currMonday, i));
+        const sessionKey = state.sessions[iso] || getDefaultSessionKey(i);
+        let att = state.status[iso];
+        if (att === undefined) {
+          att = (sessionKey === 'holiday') ? 'holiday' : '';
+        }
+        statusMap.set(iso, att);
+
+        const validW = parseValidWeight(state.weights[iso]);
+        if (validW !== null) {
+          weightMap.set(iso, validW);
+        } else {
+          weightMap.delete(iso);
+        }
+      }
+
+      return { statusMap, weightMap };
+    }
+
+    // Count target gym days (6 days/week, excluding restDayIndex) for a month or full year
+    function countTargetDaysInMonth(year, monthIndex) {
+      const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+      let target = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const jsDay = new Date(year, monthIndex, d, 12, 0, 0).getDay(); // 0=Sun..6=Sat
+        const monBasedIdx = (jsDay + 6) % 7; // 0=Mon..6=Sun
+        if (monBasedIdx !== state.restDayIndex) target++;
+      }
+      return Math.max(1, target);
+    }
+
+    function countTargetDaysInYear(year) {
+      let target = 0;
+      for (let m = 0; m < 12; m++) {
+        target += countTargetDaysInMonth(year, m);
+      }
+      return Math.max(1, target);
+    }
+
+    // Aggregate attendance & weights for a given month or year
+    function aggregatePeriod(records, year, monthIndex = null) {
+      let attended = 0;
+      let missed = 0;
+      let holiday = 0;
+      let weightSum = 0;
+      let weightCount = 0;
+
+      const prefix = monthIndex === null
+        ? `${year}-`
+        : `${year}-${String(monthIndex + 1).padStart(2, '0')}-`;
+
+      records.statusMap.forEach((att, iso) => {
+        if (!iso.startsWith(prefix)) return;
+        if (att === 'attended') attended++;
+        else if (att === 'not_attended') missed++;
+        else if (att === 'holiday') holiday++;
+      });
+
+      records.weightMap.forEach((w, iso) => {
+        if (!iso.startsWith(prefix)) return;
+        const valid = parseValidWeight(w);
+        if (valid !== null) {
+          weightSum += valid;
+          weightCount++;
+        }
+      });
+
+      const target = monthIndex === null
+        ? countTargetDaysInYear(year)
+        : countTargetDaysInMonth(year, monthIndex);
+
+      const percent = Math.min(100, Math.round((attended / target) * 100));
+
+      return { attended, missed, holiday, target, percent, weightSum, weightCount };
+    }
+
+    // Collect saved weekly average weights across all weeks for week-to-week comparison
+    function collectWeeklyWeightHistory() {
+      const weekMap = new Map();
+
+      function extractWeekWeight(mondayISO, weightsObj) {
+        const monday = parseISODate(mondayISO);
+        let sum = 0;
+        let count = 0;
+        for (let i = 0; i < 7; i++) {
+          const iso = toISODate(addDays(monday, i));
+          const w = parseValidWeight(weightsObj && weightsObj[iso]);
+          if (w !== null) {
+            sum += w;
+            count++;
+          }
+        }
+        if (count > 0) {
+          const sunday = addDays(monday, 6);
+          weekMap.set(mondayISO, {
+            mondayISO,
+            label: `${formatShortDate(monday)} – ${formatFullDate(sunday)}`,
+            shortLabel: `${formatShortDate(monday)} – ${formatShortDate(sunday)}`,
+            avg: sum / count,
+            count
+          });
+        } else {
+          weekMap.delete(mondayISO);
+        }
+      }
+
+      try {
+        for (let idx = 0; idx < localStorage.length; idx++) {
+          const key = localStorage.key(idx);
+          if (!key || !key.startsWith(STORAGE_PREFIX)) continue;
+          const mondayISO = key.slice(STORAGE_PREFIX.length);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(mondayISO)) continue;
+          const data = loadJSON(key, null);
+          if (data && data.weights) {
+            extractWeekWeight(mondayISO, data.weights);
+          }
+        }
+      } catch (e) {
+        // Ignore storage iteration issues
+      }
+
+      // Overlay current in-memory week so live edits appear immediately
+      extractWeekWeight(state.mondayISO, state.weights);
+
+      // Sort oldest -> newest to compute week-over-week change
+      const chronological = Array.from(weekMap.values()).sort((a, b) => a.mondayISO.localeCompare(b.mondayISO));
+      chronological.forEach((entry, i) => {
+        if (i === 0) {
+          entry.diffFromPrev = null;
+        } else {
+          entry.diffFromPrev = entry.avg - chronological[i - 1].avg;
+        }
+      });
+
+      return chronological;
+    }
+
+    function formatWeightDiffBadge(diff) {
+      if (diff === null || diff === undefined) {
+        return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Baseline</span>`;
+      }
+      const rounded = Number(diff.toFixed(1));
+      if (rounded === 0) {
+        return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0.0 kg</span>`;
+      }
+      if (rounded < 0) {
+        return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${rounded.toFixed(1)} kg</span>`;
+      }
+      return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">+${rounded.toFixed(1)} kg</span>`;
+    }
+
+    function renderWeightComparison() {
+      const history = collectWeeklyWeightHistory();
+      const badge = document.getElementById('saved-weeks-badge');
+      badge.textContent = String(history.length);
+
+      const panel = document.getElementById('weight-compare-panel');
+      if (state.compareOpen) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      const controls = document.getElementById('weight-compare-controls');
+      const hint = document.getElementById('weight-compare-hint');
+      const historyEl = document.getElementById('weekly-weight-history');
+
+      if (history.length === 0) {
+        controls.classList.add('hidden');
+        hint.classList.add('hidden');
+        historyEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-500">
+            No weekly weights saved yet. Enter your body weight on any day card below—each week's average will be saved here automatically.
+          </div>
+        `;
+        return;
+      }
+
+      const newestFirst = [...history].reverse();
+
+      // Side-by-side two-week comparator (needs at least 2 saved weeks)
+      if (history.length >= 2) {
+        controls.classList.remove('hidden');
+        hint.classList.add('hidden');
+
+        const selA = document.getElementById('compare-week-a');
+        const selB = document.getElementById('compare-week-b');
+
+        // Default to previous saved week vs latest saved week if not chosen yet
+        if (!history.some(h => h.mondayISO === state.compareWeekA)) {
+          state.compareWeekA = history[history.length - 2].mondayISO;
+        }
+        if (!history.some(h => h.mondayISO === state.compareWeekB)) {
+          state.compareWeekB = history[history.length - 1].mondayISO;
+        }
+
+        const optionsHtml = newestFirst.map(w =>
+          `<option value="${w.mondayISO}">${w.label} (${w.avg.toFixed(1)} kg)</option>`
+        ).join('');
+        selA.innerHTML = optionsHtml;
+        selB.innerHTML = optionsHtml;
+        selA.value = state.compareWeekA;
+        selB.value = state.compareWeekB;
+
+        const weekA = history.find(h => h.mondayISO === state.compareWeekA);
+        const weekB = history.find(h => h.mondayISO === state.compareWeekB);
+        const diff = weekB.avg - weekA.avg;
+        const pct = weekA.avg > 0 ? (diff / weekA.avg) * 100 : 0;
+        const sign = diff > 0 ? '+' : '';
+        const diffColor = Number(diff.toFixed(1)) < 0
+          ? 'text-emerald-700 bg-emerald-100'
+          : Number(diff.toFixed(1)) > 0
+            ? 'text-amber-800 bg-amber-100'
+            : 'text-slate-700 bg-slate-200';
+
+        document.getElementById('weight-compare-result').innerHTML = `
+          <div class="text-xs text-slate-700">
+            <span class="font-semibold">${weekA.shortLabel}</span>
+            <span class="font-bold text-slate-900 ml-1">${weekA.avg.toFixed(1)} kg</span>
+            <span class="mx-1.5 text-slate-400">→</span>
+            <span class="font-semibold">${weekB.shortLabel}</span>
+            <span class="font-bold text-slate-900 ml-1">${weekB.avg.toFixed(1)} kg</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 self-start sm:self-center px-2.5 py-1 rounded-lg text-xs font-bold ${diffColor}">
+            <span>${sign}${diff.toFixed(1)} kg</span>
+            <span class="font-semibold opacity-80">(${sign}${pct.toFixed(1)}%)</span>
+          </div>
+        `;
+      } else {
+        controls.classList.add('hidden');
+        hint.classList.remove('hidden');
+      }
+
+      // Render week-by-week saved history rows
+      historyEl.innerHTML = newestFirst.map(w => {
+        const isCurrent = w.mondayISO === state.mondayISO;
+        const dayWord = w.count === 1 ? 'day' : 'days';
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border ${isCurrent ? 'border-indigo-200 bg-indigo-50/40' : 'border-slate-200 bg-white'}">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-bold text-slate-900">${w.label}</span>
+                ${isCurrent ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white">Active</span>' : ''}
+              </div>
+              <p class="text-[11px] text-slate-500 font-medium">${w.count} ${dayWord} logged</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-slate-900">${w.avg.toFixed(1)} kg</span>
+              ${formatWeightDiffBadge(w.diffFromPrev)}
+              ${!isCurrent ? `
+                <button type="button" data-jump-week="${w.mondayISO}"
+                  class="px-2 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 text-indigo-700 hover:bg-indigo-50 transition cursor-pointer">
+                  Open
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      historyEl.querySelectorAll('[data-jump-week]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mondayISO = btn.getAttribute('data-jump-week');
+          state.selectedDayIndex = null;
+          document.getElementById('snap-notice').classList.add('hidden');
+          document.getElementById('carry-notice').classList.add('hidden');
+          loadWeekData();
+          render();
+        });
+      });
+    }
+
+    // Update Weekly, Monthly & Yearly Avg Weight UI without re-rendering input fields
+    function updateWeightSummaryUI(schedule) {
+      const refDate = schedule[0].dateObj;
+      const activeYear = refDate.getFullYear();
+      const activeMonth = refDate.getMonth();
+
+      // Weekly average (strictly logged days only)
+      let weekSum = 0;
+      let weekCount = 0;
+      schedule.forEach(day => {
+        const w = parseValidWeight(state.weights[day.iso]);
+        if (w !== null) {
+          weekSum += w;
+          weekCount++;
+        }
+      });
+
+      const records = collectAllDayRecords();
+      const monthAgg = aggregatePeriod(records, activeYear, activeMonth);
+      const yearAgg = aggregatePeriod(records, activeYear, null);
+
+      document.getElementById('stat-week-avg-weight').textContent = formatAvgWeight(weekSum, weekCount);
+      document.getElementById('stat-month-avg-weight').textContent = formatAvgWeight(monthAgg.weightSum, monthAgg.weightCount);
+      document.getElementById('stat-year-avg-weight').textContent = formatAvgWeight(yearAgg.weightSum, yearAgg.weightCount);
+
+      // Update calendar strip weight badges in-place so typing never blurs mobile keyboard
+      schedule.forEach(day => {
+        const badgeEl = document.querySelector(`[data-strip-weight="${day.iso}"]`);
+        if (!badgeEl) return;
+        const w = parseValidWeight(state.weights[day.iso]);
+        badgeEl.textContent = w !== null ? `${w}kg` : '';
+      });
+
+      renderWeightComparison();
+    }
+
+    function updatePeriodButtonStyles() {
+      const activeCls = 'px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+      const inactiveCls = 'px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer';
+
+      document.getElementById('today-btn').className = state.statsScope === 'week' ? activeCls : inactiveCls;
+      document.getElementById('this-month-btn').className = state.statsScope === 'month' ? activeCls : inactiveCls;
+      document.getElementById('this-year-btn').className = state.statsScope === 'year' ? activeCls : inactiveCls;
+    }
+
+    function render() {
+      document.getElementById('monday-input').value = state.mondayISO;
+      document.getElementById('carry-forward-checkbox').checked = state.carryForward;
+      updatePeriodButtonStyles();
+
+      const schedule = buildWeekSchedule();
+      const refDate = schedule[0].dateObj;
+      const activeYear = refDate.getFullYear();
+      const activeMonth = refDate.getMonth();
+
+      document.getElementById('week-range-label').textContent =
+        `${formatShortDate(schedule[0].dateObj)} – ${formatFullDate(schedule[6].dateObj)}`;
+      document.getElementById('month-range-label').textContent = `${MONTH_FULL[activeMonth]} ${activeYear}`;
+      document.getElementById('year-range-label').textContent = `Year ${activeYear}`;
+
+      // Weekly stats
+      let weekAttended = 0;
+      let weekMissed = 0;
+      let weekHoliday = 0;
+      schedule.forEach(day => {
+        if (day.attendance === 'attended') weekAttended++;
+        else if (day.attendance === 'not_attended') weekMissed++;
+        else if (day.attendance === 'holiday') weekHoliday++;
+      });
+      const weekPct = Math.min(100, Math.round((weekAttended / 6) * 100));
+
+      // Monthly & Yearly aggregated stats
+      const records = collectAllDayRecords();
+      const monthAgg = aggregatePeriod(records, activeYear, activeMonth);
+      const yearAgg = aggregatePeriod(records, activeYear, null);
+
+      // Update Attendance Summary cards based on selected scope
+      const scopeCaption = document.getElementById('stat-scope-caption');
+      if (state.statsScope === 'month') {
+        scopeCaption.textContent = `This Month (${MONTH_FULL[activeMonth]} ${activeYear})`;
+        document.getElementById('stat-attended').textContent = monthAgg.attended;
+        document.getElementById('stat-attended-target').textContent = ` / ${monthAgg.target}`;
+        document.getElementById('stat-missed').textContent = monthAgg.missed;
+        document.getElementById('stat-holiday').textContent = monthAgg.holiday;
+      } else if (state.statsScope === 'year') {
+        scopeCaption.textContent = `This Year (${activeYear})`;
+        document.getElementById('stat-attended').textContent = yearAgg.attended;
+        document.getElementById('stat-attended-target').textContent = ` / ${yearAgg.target}`;
+        document.getElementById('stat-missed').textContent = yearAgg.missed;
+        document.getElementById('stat-holiday').textContent = yearAgg.holiday;
+      } else {
+        scopeCaption.textContent = `This Week (${formatShortDate(schedule[0].dateObj)} – ${formatShortDate(schedule[6].dateObj)})`;
+        document.getElementById('stat-attended').textContent = weekAttended;
+        document.getElementById('stat-attended-target').textContent = ' / 6';
+        document.getElementById('stat-missed').textContent = weekMissed;
+        document.getElementById('stat-holiday').textContent = weekHoliday;
+      }
+
+      // Update Progress Bars
+      document.getElementById('stat-percent').textContent = `${weekPct}%`;
+      document.getElementById('stat-progress-bar').style.width = `${weekPct}%`;
+
+      document.getElementById('stat-month-percent').textContent = `${monthAgg.percent}%`;
+      document.getElementById('stat-month-bar').style.width = `${monthAgg.percent}%`;
+
+      document.getElementById('stat-year-percent').textContent = `${yearAgg.percent}%`;
+      document.getElementById('stat-year-bar').style.width = `${yearAgg.percent}%`;
+
+      // Update Average Weights
+      updateWeightSummaryUI(schedule);
+
+      // Show All button
+      const viewAllBtn = document.getElementById('view-all-btn');
+      if (state.selectedDayIndex === null) {
+        viewAllBtn.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-slate-900 text-white transition cursor-pointer';
+        viewAllBtn.textContent = 'Showing All 7 Days';
+      } else {
+        viewAllBtn.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer';
+        viewAllBtn.textContent = 'Show All 7 Days';
+      }
+
+      // Render Calendar Strip
+      const strip = document.getElementById('calendar-strip');
+      strip.innerHTML = schedule.map(day => {
+        const isSelected = state.selectedDayIndex === day.index;
+        let cardStyle = 'bg-white border-slate-200 hover:border-indigo-300';
+        let statusIcon = `<span class="w-5 h-5 rounded-full bg-slate-100 border border-slate-200 flex-shrink-0"></span>`;
+
+        if (day.attendance === 'attended') {
+          cardStyle = 'bg-emerald-50 border-emerald-300';
+          statusIcon = `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0" title="Attended">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>`;
+        } else if (day.attendance === 'not_attended') {
+          cardStyle = 'bg-rose-50 border-rose-300';
+          statusIcon = `<span class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center flex-shrink-0" title="Not Attended">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </span>`;
+        } else if (day.attendance === 'holiday') {
+          cardStyle = 'bg-slate-100 border-slate-200';
+          statusIcon = `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-600 flex-shrink-0">OFF</span>`;
+        }
+
+        return `
+          <button type="button" data-select-day="${day.index}"
+            class="text-left p-3 rounded-2xl border transition cursor-pointer flex flex-col justify-between min-h-[100px] ${cardStyle} ${isSelected ? 'day-pill-active' : ''}">
+            <div class="flex items-start justify-between w-full gap-1">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wide ${day.isToday ? 'text-indigo-600' : 'text-slate-500'}">${day.dayShort}</span>
+                  ${day.isToday ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white leading-none">Today</span>' : ''}
+                </div>
+                <div class="text-base font-bold text-slate-900 leading-tight mt-0.5">${formatShortDate(day.dateObj)}</div>
+              </div>
+              ${statusIcon}
+            </div>
+            <div class="mt-2 pt-2 border-t border-slate-200/70 w-full flex items-center justify-between gap-1">
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold ${day.meta.accent} truncate">
+                <span class="w-1.5 h-1.5 rounded-full flex-shrink-0 ${day.meta.dot}"></span>${day.meta.short}${day.absDone ? ' + Abs' : ''}
+              </span>
+              <span data-strip-weight="${day.iso}" class="text-[10px] font-semibold text-slate-500 flex-shrink-0">${day.weight !== '' ? `${day.weight}kg` : ''}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      strip.querySelectorAll('[data-select-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-select-day'));
+          state.selectedDayIndex = (state.selectedDayIndex === idx) ? null : idx;
+          render();
+        });
+      });
+
+      // Render Day Cards
+      const grid = document.getElementById('workout-grid');
+      const daysToShow = state.selectedDayIndex === null
+        ? schedule
+        : schedule.filter(d => d.index === state.selectedDayIndex);
+
+      grid.className = daysToShow.length === 1
+        ? 'grid grid-cols-1 max-w-xl'
+        : 'grid grid-cols-1 md:grid-cols-2 gap-4';
+
+      grid.innerHTML = daysToShow.map(day => {
+        let borderClass = 'border-slate-200';
+        let headerTint = '';
+        if (day.attendance === 'attended') {
+          borderClass = 'border-emerald-300 ring-1 ring-emerald-100';
+          headerTint = 'bg-emerald-50/40';
+        } else if (day.attendance === 'not_attended') {
+          borderClass = 'border-rose-300 ring-1 ring-rose-100';
+          headerTint = 'bg-rose-50/40';
+        } else if (day.attendance === 'holiday') {
+          borderClass = 'border-slate-300 border-dashed';
+          headerTint = 'bg-slate-100/70';
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border ${borderClass} shadow-sm overflow-hidden flex flex-col">
+            <!-- Header -->
+            <div class="px-5 py-4 border-b border-slate-100 ${headerTint} flex items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900">${day.dayName}</h3>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${day.meta.badge}">${day.meta.short}</span>
+                  ${day.absDone ? '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">+ Abs</span>' : ''}
+                  ${day.isToday ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white">Today</span>' : ''}
+                </div>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">${formatFullDate(day.dateObj)}${day.index === 6 ? ' · Sunday Gym Day' : ''}</p>
+              </div>
+              ${day.attendance ? `
+                <button type="button" data-clear-iso="${day.iso}" class="text-[11px] font-semibold text-slate-400 hover:text-slate-600 transition cursor-pointer">Clear</button>
+              ` : ''}
+            </div>
+
+            <!-- Body: Dropdown + Abs Add-on + 3-Option Mark Attendance + Optional Body Weight -->
+            <div class="p-5 space-y-4">
+              <!-- Workout Dropdown -->
+              <div>
+                <label for="session-${day.iso}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                  Workout Session
+                </label>
+                <select id="session-${day.iso}" data-session-iso="${day.iso}"
+                  class="w-full px-3 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition cursor-pointer">
+                  ${SESSION_OPTIONS.map(opt => `
+                    <option value="${opt.key}" ${day.sessionKey === opt.key ? 'selected' : ''}>${opt.label}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <!-- Clickable Abs Workout Checkbox -->
+              <div>
+                <label class="abs-opt cursor-pointer block">
+                  <input type="checkbox" data-abs-iso="${day.iso}" ${day.absDone ? 'checked' : ''} />
+                  <span class="abs-pill flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition select-none">
+                    <span class="flex items-center gap-2">
+                      <span class="status-box"></span>
+                      <span>Abs Workout</span>
+                    </span>
+                    <span class="text-[11px] font-semibold ${day.absDone ? 'text-purple-700' : 'text-slate-400'}">
+                      ${day.absDone ? 'Added to plan' : 'Tap to add'}
+                    </span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Mark Attendance (3 Checkbox-Style Options) -->
+              <div>
+                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                  Mark Attendance
+                </span>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="status-opt cursor-pointer" data-status="attended">
+                    <input type="radio" name="att-${day.iso}" value="attended" data-att-iso="${day.iso}" ${day.attendance === 'attended' ? 'checked' : ''} />
+                    <span class="status-pill flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition select-none">
+                      <span class="status-box"></span>
+                      <span>Attended</span>
+                    </span>
+                  </label>
+
+                  <label class="status-opt cursor-pointer" data-status="not_attended">
+                    <input type="radio" name="att-${day.iso}" value="not_attended" data-att-iso="${day.iso}" ${day.attendance === 'not_attended' ? 'checked' : ''} />
+                    <span class="status-pill flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition select-none">
+                      <span class="status-box"></span>
+                      <span class="whitespace-nowrap">Not Attended</span>
+                    </span>
+                  </label>
+
+                  <label class="status-opt cursor-pointer" data-status="holiday">
+                    <input type="radio" name="att-${day.iso}" value="holiday" data-att-iso="${day.iso}" ${day.attendance === 'holiday' ? 'checked' : ''} />
+                    <span class="status-pill flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition select-none">
+                      <span class="status-box"></span>
+                      <span>Holiday</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Optional Body Weight (kg) -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="weight-${day.iso}" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    Body Weight
+                  </label>
+                  <span class="text-[10px] font-medium text-slate-400">Optional</span>
+                </div>
+                <div class="relative flex items-center">
+                  <input id="weight-${day.iso}" type="number" inputmode="decimal" step="0.1" min="0" max="300"
+                    placeholder="Enter weight (e.g. 72.5)"
+                    value="${day.weight !== '' ? day.weight : ''}"
+                    data-weight-iso="${day.iso}"
+                    class="w-full pl-3 pr-11 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-slate-50 text-slate-800 placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                  <span class="absolute right-3.5 text-xs font-bold text-slate-400 pointer-events-none">kg</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Wire up Session dropdowns
+      grid.querySelectorAll('[data-session-iso]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const iso = sel.getAttribute('data-session-iso');
+          const val = sel.value;
+          state.sessions[iso] = val;
+          if (val === 'holiday') {
+            state.status[iso] = 'holiday';
+          } else if (state.status[iso] === 'holiday') {
+            state.status[iso] = '';
+          }
+          saveWeekData();
+          render();
+        });
+      });
+
+      // Wire up Abs Workout checkboxes
+      grid.querySelectorAll('[data-abs-iso]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const iso = cb.getAttribute('data-abs-iso');
+          if (cb.checked) {
+            state.abs[iso] = true;
+          } else {
+            delete state.abs[iso];
+          }
+          saveWeekData();
+          render();
+        });
+      });
+
+      // Wire up Attendance 3-option radios
+      grid.querySelectorAll('[data-att-iso]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const iso = radio.getAttribute('data-att-iso');
+          const val = radio.value;
+          state.status[iso] = val;
+          if (val === 'holiday') {
+            state.sessions[iso] = 'holiday';
+          } else if (state.sessions[iso] === 'holiday') {
+            const dayIdx = schedule.find(d => d.iso === iso)?.index ?? 0;
+            const fallbackKey = getDefaultSessionKey(dayIdx);
+            state.sessions[iso] = (fallbackKey === 'holiday') ? DEFAULT_SPLIT_KEYS[0] : fallbackKey;
+          }
+          saveWeekData();
+          render();
+        });
+      });
+
+      // Wire up Clear button
+      grid.querySelectorAll('[data-clear-iso]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const iso = btn.getAttribute('data-clear-iso');
+          state.status[iso] = '';
+          saveWeekData();
+          render();
+        });
+      });
+
+      // Wire up Optional Body Weight (kg) inputs
+      grid.querySelectorAll('[data-weight-iso]').forEach(input => {
+        input.addEventListener('input', () => {
+          const iso = input.getAttribute('data-weight-iso');
+          const valid = parseValidWeight(input.value);
+          if (valid !== null) {
+            state.weights[iso] = valid;
+          } else {
+            delete state.weights[iso];
+          }
+          saveWeekData();
+          updateWeightSummaryUI(schedule);
+        });
+      });
+    }
+
+    function showSnapNotice(pickedDate, snappedMonday) {
+      const notice = document.getElementById('snap-notice');
+      const text = document.getElementById('snap-notice-text');
+      if (toISODate(pickedDate) !== toISODate(snappedMonday)) {
+        text.textContent = `Adjusted ${formatFullDate(pickedDate)} to Monday, ${formatFullDate(snappedMonday)} so your calendar starts on Monday.`;
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+    }
+
+    // Top control listeners
+    document.getElementById('monday-input').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const picked = parseISODate(e.target.value);
+      const snapped = getMondayOf(picked);
+      state.mondayISO = toISODate(snapped);
+      state.selectedDayIndex = null;
+      showSnapNotice(picked, snapped);
+      document.getElementById('carry-notice').classList.add('hidden');
+      loadWeekData();
+      render();
+    });
+
+    document.getElementById('prev-week-btn').addEventListener('click', () => {
+      state.mondayISO = toISODate(addDays(parseISODate(state.mondayISO), -7));
+      state.selectedDayIndex = null;
+      document.getElementById('snap-notice').classList.add('hidden');
+      document.getElementById('carry-notice').classList.add('hidden');
+      loadWeekData();
+      render();
+    });
+
+    document.getElementById('next-week-btn').addEventListener('click', () => {
+      state.mondayISO = toISODate(addDays(parseISODate(state.mondayISO), 7));
+      state.selectedDayIndex = null;
+      document.getElementById('snap-notice').classList.add('hidden');
+      document.getElementById('carry-notice').classList.add('hidden');
+      loadWeekData();
+      render();
+    });
+
+    // Clickable Period Switcher Buttons
+    document.getElementById('today-btn').addEventListener('click', () => {
+      state.mondayISO = DEFAULT_MONDAY_ISO;
+      state.statsScope = 'week';
+      state.selectedDayIndex = null;
+      document.getElementById('snap-notice').classList.add('hidden');
+      document.getElementById('carry-notice').classList.add('hidden');
+      loadWeekData();
+      render();
+    });
+
+    document.getElementById('this-month-btn').addEventListener('click', () => {
+      state.statsScope = 'month';
+      render();
+    });
+
+    document.getElementById('this-year-btn').addEventListener('click', () => {
+      state.statsScope = 'year';
+      render();
+    });
+
+    // Week-to-Week Weight Comparison listeners
+    document.getElementById('toggle-weight-compare-btn').addEventListener('click', () => {
+      state.compareOpen = !state.compareOpen;
+      renderWeightComparison();
+    });
+
+    document.getElementById('close-weight-compare-btn').addEventListener('click', () => {
+      state.compareOpen = false;
+      renderWeightComparison();
+    });
+
+    document.getElementById('compare-week-a').addEventListener('change', (e) => {
+      state.compareWeekA = e.target.value;
+      renderWeightComparison();
+    });
+
+    document.getElementById('compare-week-b').addEventListener('change', (e) => {
+      state.compareWeekB = e.target.value;
+      renderWeightComparison();
+    });
+
+    // Carry forward last week's schedule checkbox
+    document.getElementById('carry-forward-checkbox').addEventListener('change', (e) => {
+      if (e.target.checked) {
+        applyCarryForwardFromLastWeek();
+      } else {
+        state.sessions = {};
+        state.status = {};
+        state.carryForward = false;
+        saveWeekData();
+        document.getElementById('carry-notice').classList.add('hidden');
+      }
+      render();
+    });
+
+    document.getElementById('view-all-btn').addEventListener('click', () => {
+      state.selectedDayIndex = null;
+      render();
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-week-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      state.status = {};
+      state.sessions = {};
+      state.weights = {};
+      state.abs = {};
+      state.carryForward = false;
+      saveWeekData();
+      document.getElementById('carry-notice').classList.add('hidden');
+      resetModal.classList.add('hidden');
+      render();
+    });
+    resetModal.addEventListener('click', (e) => {
+      if (e.target === resetModal) resetModal.classList.add('hidden');
+    });
+
+    // Init
+    loadWeekData();
+    render();
+  </script>
+</body>
+</html>
+```
